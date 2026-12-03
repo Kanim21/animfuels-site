@@ -17,6 +17,8 @@
   --signal-dark:#1858a8;
   --red:#d6001c;
   --red-bright:#f65c5c;
+  --red-dark:#a80016;
+  --yellow:#ffc20e;
   --error:#b3261e;
   --r:6px;
   --gutter:clamp(20px,4.5vw,64px);
@@ -44,8 +46,8 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);border:2px solid currentColor;background:transparent;color:var(--ink);font:700 16px/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,transform .15s var(--ease)}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
 .btn:active{transform:translateY(1px)}
-.btn-signal{background:var(--signal);border-color:var(--signal);color:#fff}
-.btn-signal:hover{background:var(--signal-dark);border-color:var(--signal-dark);color:#fff}
+.btn-signal{background:var(--red);border-color:var(--red);color:#fff}
+.btn-signal:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
 .btn .arr{display:inline-block;transition:transform .2s var(--ease)}
 .btn:hover .arr{transform:translateX(3px)}
 .link{font-weight:700;text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/100% 2px no-repeat;padding-bottom:2px;transition:background-size .25s var(--ease),color .15s}
@@ -112,7 +114,7 @@ section{padding:clamp(64px,8vw,104px) 0}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn:not(.btn-signal){color:#fff}
 .hero .btn:not(.btn-signal):hover{background:#fff;color:var(--navy);border-color:#fff}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy-2)}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy-2);border-top:4px solid var(--yellow)}
 .facts li{padding:22px var(--gutter) 24px;border-right:1px solid var(--navy-line)}
 .facts li:last-child{border-right:0}
 .facts b{display:block;font-weight:700;color:#fff}
@@ -157,7 +159,7 @@ section{padding:clamp(64px,8vw,104px) 0}
 table.grades{width:100%;border-collapse:collapse}
 .grades th,.grades td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--navy-line);vertical-align:middle}
 .grades thead th{font-size:14px;font-weight:600;color:var(--navy-muted);padding-top:0}
-.grades tbody th{font-weight:900;font-size:clamp(36px,3.6vw,52px);line-height:1;color:var(--red-bright);width:1%;white-space:nowrap;padding-left:0;letter-spacing:-.02em}
+.grades tbody th{font-weight:900;font-size:clamp(36px,3.6vw,52px);line-height:1;color:var(--yellow);width:1%;white-space:nowrap;padding-left:0;letter-spacing:-.02em}
 .grades tbody th.word{font-size:clamp(22px,2vw,28px)}
 .grades td b{display:block;color:#fff;font-weight:700}
 .grades td{color:var(--navy-muted)}
@@ -225,17 +227,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 @media (max-width:700px){.terms{grid-template-columns:1fr}}
 
 /* Footer: navy, with the tanker as a faint watermark */
-.site-foot{position:relative;overflow:hidden;background:var(--navy);color:var(--navy-muted);padding:72px 0 0;font-size:15px}
-.foot-truck{position:absolute;right:-6%;bottom:40px;width:min(78%,1000px);height:auto;filter:brightness(0) invert(1);opacity:.07;pointer-events:none}
+.site-foot{position:relative;overflow:hidden;background:#15509a;color:#dbe8f8;padding:72px 0 0;font-size:15px}
+.foot-truck{position:absolute;right:-6%;bottom:40px;width:min(78%,1000px);height:auto;filter:brightness(0) invert(1);opacity:.09;pointer-events:none}
 .foot-grid{position:relative;display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:40px}
 .site-foot .brand .word{font-size:44px;color:#fff}
+.site-foot .brand .word b{color:var(--yellow)}
 .foot-brand p{margin-top:16px;max-width:38ch}
-.foot-h{color:#fff;font-weight:700;margin-bottom:8px}
+.foot-h{color:var(--yellow);font-weight:700;margin-bottom:8px}
 .site-foot ul{list-style:none;margin:0;padding:0}
-.site-foot li a,.foot-base a{color:var(--navy-ink);text-decoration:none;display:inline-block;padding:6px 0;transition:color .15s}
-.site-foot li a:hover,.foot-base a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--red-bright);text-underline-offset:4px}
+.site-foot li a,.foot-base a{color:#fff;text-decoration:none;display:inline-block;padding:6px 0;transition:color .15s}
+.site-foot li a:hover,.foot-base a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:4px}
 .foot-tel{font-weight:800;font-size:22px;color:#fff!important}
-.foot-base{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:18px;padding-bottom:24px;border-top:1px solid var(--navy-line)}
+.foot-base{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:18px;padding-bottom:24px;border-top:1px solid rgba(255,255,255,.22)}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:28px}.foot-truck{width:170%;right:-95%;bottom:70px}}
 
 /* Service icons */
@@ -335,7 +338,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 
   /* Footer tanker drives in when the footer appears */
   .js .site-foot .foot-truck{transform:translateX(-25%);opacity:0;transition:transform 2.4s var(--ease),opacity 1.4s ease}
-  .js .site-foot.in .foot-truck{transform:none;opacity:.07}
+  .js .site-foot.in .foot-truck{transform:none;opacity:.09}
 
   /* Checklist ticks pop in */
   .js .checks li::before{transform:scale(0);transition:transform .5s var(--ease);transition-delay:var(--d,0s)}
@@ -348,6 +351,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .grades td b{font-size:17px}
 .terms.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.terms.three{grid-template-columns:1fr}}
-.navy .title-bar{background:var(--red-bright)}
+.navy .title-bar{background:var(--yellow)}
 .brand .i{position:relative;display:inline-block}
 .brand .i svg{position:absolute;left:50%;top:.02em;transform:translateX(-50%);width:.28em;height:.36em}
