@@ -1,497 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23d6001c'/%3E%3Crect x='6' y='24' width='36' height='16' rx='8' fill='%23fff'/%3E%3Cpath d='M44 26h8l6 8v8H44z' fill='%231c2227'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%231c2227'/%3E%3Ccircle cx='52' cy='46' r='4' fill='%231c2227'/%3E%3C/svg%3E">
-<title>AnimFuels</title>
+<title>AnimFuels | Diesel and gasoline delivery in Ontario</title>
+<meta name="description" content="AnimFuels delivers diesel and gasoline to gas stations, trucking fleets, contractors and farms in Ontario. Bulk tank delivery and mobile fueling, priced off the daily rack.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="AnimFuels | Diesel and gasoline delivery in Ontario">
+<meta property="og:description" content="Bulk tank delivery and mobile fueling for stations, fleets, contractors and farms.">
+<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
-<style>
-/* VOICE a working fuel company: short, blunt, specific
-   IDEA tanker livery up top, then the paperwork of the trade: bill of lading, pump grade selector, rate sheet
-   PICTURE a polished tank trailer spanning the full screen on a red field, the company name lettered on the barrel
-   COLOUR placard red #d6001c field, chrome greys, black ink, white paper; night #0d0d0f
-   TYPE Big Shoulders Display 900 (yard signage) + Barlow
-   LAYOUT red band with tanker across the full width, headline on the road below; phone: tanker cropped to the cab and lettering */
-:root{color-scheme:light;--bg:#ffffff;--ink:#1c2227;--soft:#545454;--rule:#1c2227;--hair:#dcdcdc;--paper:#eef1f3;--red:#d6001c;--asphalt:#1c2227;--lane:#f2c200}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-svg{max-width:100%}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.95;letter-spacing:-.005em;margin:0;text-wrap:balance}
-h1{font-size:clamp(48px,8vw,112px)}
-h2{font-size:clamp(40px,5.5vw,76px)}
-h3{font-size:clamp(28px,3vw,40px)}
-p{margin:0}
-.soft{color:var(--soft)}
-nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--rule)}
-.navin{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);flex-wrap:wrap}
-.mark{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:28px;text-decoration:none;line-height:1}
-.mark b{color:var(--red)}
-.mark{display:inline-flex;align-items:center;gap:12px}
-.truck{height:34px;width:auto;aspect-ratio:1470/308;flex:none;display:block}
-footer .truck{height:clamp(44px,6vw,72px)}
-footer .mark{flex-wrap:wrap;gap:12px 20px}
-.navlinks{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px}
-.navlinks a{text-decoration:none}
-.navlinks a:hover{color:var(--red)}
-.tel{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:19px;text-decoration:none;white-space:nowrap}
-.ts{display:none}
-@media(max-width:420px){.tl{display:none}.ts{display:inline}}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--ink);color:var(--bg);font:600 16px Barlow,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer}
-.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.red:hover{background:var(--asphalt);border-color:var(--asphalt)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.hero{background:var(--red);color:#fff;position:relative}
-.shot{position:relative;overflow:hidden;height:clamp(240px,38vw,520px);background:var(--asphalt)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(28,34,39,.85))}
-.plate{position:absolute;z-index:1;left:max(5vw,16px);bottom:clamp(16px,2.5vw,32px);background:var(--red);color:#fff;padding:10px 18px 12px;display:grid;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.plate b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(30px,4.4vw,60px);letter-spacing:.02em}
-.plate span{font:600 clamp(13px,1.2vw,16px)/1.2 Barlow,sans-serif;margin-top:6px;color:#ffe6e9}
-@keyframes settle{from{transform:scale(1.08)}to{transform:none}}
-.road{background:#fff;color:var(--ink);padding-block:clamp(32px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.road .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,30px)}
-.road h1{grid-column:1/-1;max-width:16ch}
-.road .row{margin-top:4px}
-.road p{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:44ch}
-.road .row{display:flex;gap:12px;flex-wrap:wrap}
-.road .btn{background:var(--asphalt);color:#fff;border-color:var(--asphalt)}
-.road .btn.red{background:var(--red);color:#fff;border-color:var(--red)}
-.lane{height:8px;background:repeating-linear-gradient(90deg,#f2c200 0 70px,transparent 70px 130px);background-color:var(--asphalt)}
-.ledger{border-top:4px solid var(--rule)}
-.ledger a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,3vw,36px) 0;border-bottom:2px solid var(--rule);text-decoration:none}
-.ledger a:hover h3{color:var(--red)}
-.ledger p{color:var(--soft);max-width:52ch}
-.arrow{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:40px;line-height:1;color:var(--red)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
-.head p{max-width:46ch}
-.bol{background:var(--paper)}
-.doc{background:var(--bg);border:2px solid var(--rule);border-radius:4px;overflow:hidden}
-.doc-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px;border-bottom:2px solid var(--rule);font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:18px}
-.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.field{padding:18px 22px 24px;border-right:1px solid var(--hair);display:grid;align-content:start;gap:8px}
-.field:last-child{border-right:0}
-.field small{font-size:14px;font-weight:600;color:var(--soft)}
-.field strong{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:26px;line-height:1.05}
-.field.us{background:var(--red);color:#fff}
-.field.us small{color:#ffd9de}
-.field p{font-size:15px;color:var(--soft)}
-.field.us p{color:#ffe6e9}
-.pumps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
-.selector{background:#e6eaee;padding:clamp(18px,3vw,32px);border-radius:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;box-shadow:inset 0 0 0 4px #cfd6dc}
-.g{border-radius:8px;padding:18px 8px 14px;text-align:center;color:#fff;display:grid;gap:4px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
-.g b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(30px,3.6vw,48px);line-height:1}
-.g span{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;line-height:1.15}
-.sel-note{grid-column:1/-1;color:var(--soft);font-size:15px;padding-top:6px;border-top:1px solid #cfd6dc}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
-.terms{border-top:4px solid var(--red)}
-.terms div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--hair)}
-.terms b{font-weight:600}
-.terms span{color:var(--soft)}
-.dark{background:var(--paper);color:var(--ink)}
-.dark .soft{color:var(--soft)}
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:4px solid var(--red)}
-.areas div{padding:22px 24px 6px 0;border-right:1px solid #cfd6dc;margin-right:24px}
-.areas div:last-child{border-right:0;margin-right:0}
-.tag{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border:1.5px solid var(--ink);margin-bottom:12px}
-.tag.on{background:var(--red);border-color:var(--red);color:#fff}
-.areas p{color:var(--soft);margin-top:10px}
-.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px)}
-.qa div{padding:22px 0;border-top:2px solid var(--rule)}
-.qa b{display:block;font-size:19px;margin-bottom:6px}
-.qa p{color:var(--soft)}
-.callus{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(44px,7vw,92px);line-height:.95;text-decoration:none;display:block;white-space:nowrap}
-.callus:hover{color:var(--red)}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-.full{grid-column:1/-1}
-input,select,textarea{font:16px Barlow,sans-serif;padding:12px 14px;border:2px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);min-height:50px;width:100%}
-textarea{min-height:120px;resize:vertical}
-.send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.send small{font-size:14px}
-.done{display:none;grid-column:1/-1;border:2px solid var(--red);padding:18px}
-.done.show{display:block}
-.done pre{white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;color:var(--soft);margin:10px 0 14px}
-footer{background:var(--red);color:#fff}
-footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-footer .mark{font-size:clamp(40px,6vw,72px);color:#fff}
-footer ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
-footer a{text-decoration:none}
-footer small{display:block;margin-top:18px;font-size:14px;color:#ffd9de}
-.brokers{padding-block:clamp(36px,5vw,64px)}
-.hcall{align-self:center;color:var(--soft);text-decoration:none;font-size:16px;margin-left:6px;white-space:nowrap}.hcall b{color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:20px}.hcall:hover b{color:var(--red)}
-.facts{list-style:none;margin:0;padding:0 max(5vw,16px);background:var(--paper);color:var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair)}
-.facts li{padding:clamp(18px,2.4vw,28px) 20px clamp(18px,2.4vw,28px) 0;display:grid;gap:4px;border-right:1px solid #cfd6dc;margin-right:20px}
-.facts li:last-child{border-right:0;margin-right:0}
-.facts b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(20px,2vw,26px);line-height:1.05}
-.facts span{color:var(--soft);font-size:15px;line-height:1.35}
-.ticks{list-style:none;margin:0;padding:0;border-top:4px solid var(--red)}
-.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:16px 0;border-bottom:1px solid var(--hair)}
-.ticks li::before{content:"";grid-row:1/3;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
-.ticks b{font-weight:600;font-size:18px}.ticks span{color:var(--soft)}
-.acct{border-top:1px solid var(--hair)}
-.review{background:var(--red);color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px)}
-.review .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px 48px;flex-wrap:wrap}
-.review h3{font-size:clamp(26px,2.8vw,36px)}.review p{color:#ffe6e9;margin-top:8px;max-width:56ch}
-.review .btn{background:#fff;color:var(--asphalt);border-color:#fff}.review .btn:hover{background:var(--asphalt);color:#fff;border-color:var(--asphalt)}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(2){border-right:0;margin-right:0}.facts li:nth-child(-n+2){border-bottom:1px solid #cfd6dc}}
-@media(max-width:600px){.hcall{margin-left:0;flex-basis:100%}}
-/* motion */
-.navin>.mark .truck{animation:drivein 1.6s cubic-bezier(.15,.7,.2,1) both}
-.lug{transform-box:fill-box;transform-origin:center;animation:spin .4s linear 4}
-footer.go .truck{animation:drivein 1.8s cubic-bezier(.15,.7,.2,1) both}
-@keyframes drivein{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.plate{animation:platein .9s .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes platein{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
-.road h1,.road p,.road .row{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.road p{animation-delay:.15s}.road .row{animation-delay:.3s}
-@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.facts .rv:nth-child(2),.svc .rv:nth-child(2),.cards .rv:nth-child(2),.ticks .rv:nth-child(2){transition-delay:.1s}
-.facts .rv:nth-child(3),.svc .rv:nth-child(3),.cards .rv:nth-child(3),.ticks .rv:nth-child(3){transition-delay:.2s}
-.facts .rv:nth-child(4),.ticks .rv:nth-child(4){transition-delay:.3s}.ticks .rv:nth-child(5){transition-delay:.4s}
-.i-truck{overflow:visible}.svc .in .i-truck{animation:truckin 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes truckin{from{transform:translateX(-26px)}60%{transform:translateX(3px)}to{transform:none}}
-.svc .in .i-pump .screen{animation:blink 1s ease-in-out .4s 3}
-@keyframes blink{50%{opacity:.2}}
-.i-cal .tick{stroke-dasharray:40;stroke-dashoffset:40}.svc .in .i-cal .tick{transition:stroke-dashoffset .8s .5s ease-out;stroke-dashoffset:0}
-.ticks .rv.in::before{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
-@keyframes pop{from{transform:scale(0)}to{transform:none}}
-.review .btn{animation:nudge 2.6s ease-in-out 1.5s 2}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
-@media(prefers-reduced-motion:reduce){.navin>.mark .truck,.lug,footer.go .truck,.plate,.road h1,.road p,.road .row,.svc .in .i-truck,.svc .in .i-pump .screen,.ticks .rv.in::before,.review .btn{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}.i-cal .tick{stroke-dashoffset:0}}
-/* hero motion */
-.road h1 .ln{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.road h1{animation:none}
-.road h1 .ln:nth-child(2){animation-delay:.12s}.road h1 .ln:nth-child(3){animation-delay:.24s}
-.hl{position:relative;white-space:nowrap}
-.hl::after{content:"";position:absolute;left:0;right:.3em;bottom:.02em;height:.09em;background:var(--red);transform:scaleX(0);transform-origin:left;animation:underline .9s 1s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes underline{to{transform:scaleX(1)}}
-.road .btn.red{position:relative;overflow:hidden}
-.road .btn.red::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 4.5s 2s ease-in-out infinite}
-@keyframes shine{0%{left:-60%}25%,100%{left:130%}}
-.hcall{display:inline-flex;align-items:center;gap:8px}
-.ring{width:20px;height:20px;color:var(--red);transform-origin:50% 50%;animation:ring 3.5s 1.5s ease-in-out infinite}
-@keyframes ring{0%,14%,100%{transform:none}2%,6%,10%{transform:rotate(-16deg)}4%,8%,12%{transform:rotate(16deg)}}
-.facts li{position:relative}
-.facts li::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:56px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .7s .3s cubic-bezier(.6,0,.2,1)}
-.facts li.in::before{transform:none}
-.facts svg{width:30px;height:30px;color:var(--red);margin-bottom:6px}
-.facts .in .drop{animation:drip 2.4s 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-@keyframes drip{0%,70%,100%{transform:none}80%{transform:scale(1.15,.88)}90%{transform:scale(.94,1.08)}}
-.facts .in .spinme{animation:globe 6s linear infinite;transform-box:fill-box;transform-origin:center}
-@keyframes globe{to{transform:rotateY(360deg)}}
-.facts .spark{stroke-dasharray:32;stroke-dashoffset:32}.facts .in .spark{animation:draw 1.2s .5s ease-out forwards,pulse 3s 2s ease-in-out infinite}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pulse{50%{opacity:.55}}
-.facts .in .hand{animation:tick 8s steps(8) infinite;transform-origin:16px 16px}
-@keyframes tick{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.lane,.road h1 .ln,.hl::after,.road .btn.red::after,.ring,.facts .in .drop,.facts .in .spinme,.facts .in .spark,.facts .in .hand{animation:none!important}.hl::after{transform:none}.facts .spark{stroke-dashoffset:0}.facts li::before{transition:none}}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);border-top:4px solid var(--red)}
-.svc article{display:grid;gap:12px;align-content:start;padding-top:28px}
-.svc svg{width:56px;height:56px}
-.svc p{color:var(--soft);max-width:36ch}
-@media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr);gap:0}.svc article{padding:24px 0;border-bottom:1px solid var(--hair)}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);border-top:4px solid var(--rule);padding-top:clamp(24px,3vw,36px)}
-.card{display:grid;grid-template-rows:auto 1fr;gap:20px}
-.card img{width:100%;height:auto;aspect-ratio:600/340;object-fit:cover;border-radius:6px;display:block;background:var(--paper);transition:transform .4s}
-.card:hover img{transform:translateY(-4px)}
-.card-text{display:grid;gap:12px;align-content:start;justify-items:start}
-.card-text p{color:var(--soft)}
-.card-text .btn{margin-top:6px}
-.lane{animation:lanemove 2.2s linear infinite}
-@keyframes lanemove{from{background-position:0 0}to{background-position:130px 0}}
-.fields .field{transition:background .4s,color .4s}
-.doc .flow{height:6px;background:var(--hair);position:relative;overflow:hidden}
-.doc .flow i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.4,0,.2,1)}
-.doc.go .flow i{transform:none}
-.g{transition:transform .2s,filter .2s}
-.g:hover{transform:translateY(-4px)}
-.selector.go .g{animation:selftest .5s ease-in-out both}
-.selector.go .g:nth-child(2){animation-delay:.15s}.selector.go .g:nth-child(3){animation-delay:.3s}.selector.go .g:nth-child(4){animation-delay:.45s}.selector.go .g:nth-child(5){animation-delay:.6s}
-@keyframes selftest{50%{filter:brightness(1.6);transform:translateY(-4px)}}
-@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .card:last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center}}
-@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.cards .card:last-child{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.lane,.selector.go .g{animation:none!important}.doc .flow i{transition:none}.card img{transition:none}}
-@keyframes drive{from{transform:translateX(-12%)}to{transform:translateX(0)}}
-.quote{background:linear-gradient(180deg,var(--paper),#fff)}
-.quote .split{align-items:stretch}
-.q-side{background:var(--red);color:#fff;border-radius:10px;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.q-side::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.12)}
-.q-side .soft{color:#ffe6e9}
-.q-side a{color:#fff}
-.q-side .callus{font-size:clamp(40px,4.8vw,66px);margin-top:auto}
-.q-side .callus:hover{color:var(--lane)}
-.quote form{background:#fff;border-radius:10px;padding:clamp(22px,3vw,38px);border-top:6px solid var(--lane);box-shadow:0 12px 32px rgba(28,34,39,.10)}
-.quote label{color:var(--asphalt)}
-.quote input,.quote select,.quote textarea{border:2px solid #cfd6dc;background:#f6f8fa;transition:border-color .2s,background .2s,box-shadow .2s}
-.quote input:hover,.quote select:hover,.quote textarea:hover{border-color:#9aa5af}
-.quote input:focus,.quote select:focus,.quote textarea:focus{outline:none;border-color:var(--red);background:#fff;box-shadow:0 0 0 4px rgba(214,0,28,.15)}
-.quote select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23d6001c' stroke-width='3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
-.quote .send .btn{min-width:170px;justify-content:center;box-shadow:0 6px 0 #a30016}
-.quote .send .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #a30016}
-.quote .done{border-color:var(--lane);background:#fffaf0;border-radius:8px}
-.policy{display:none;position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);color:var(--ink)}
-.policy:target{display:block}
-.pol-bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(5vw,16px);background:var(--red);color:#fff}
-.pol-bar b{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:24px;line-height:1}
-.pol-bar .btn{background:#fff;color:var(--asphalt);border-color:#fff;min-height:44px}
-.pol-body{max-width:760px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px) 80px}
-.pol-body h2{font-size:clamp(40px,5vw,64px)}
-.pol-body h3{font-size:clamp(24px,2.4vw,30px);margin:40px 0 12px;padding-top:20px;border-top:2px solid var(--rule)}
-.pol-body p,.pol-body li{color:var(--soft);max-width:68ch}
-.pol-body p+p{margin-top:12px}
-.pol-body ul{padding-left:20px;margin:10px 0 0}
-.pol-body li{margin:6px 0}
-.pol-body strong{color:var(--ink);font-weight:600}
-.pol-date{margin-top:14px;font-weight:600}
-.pol-toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:28px 0 0;padding:16px 0;border-block:1px solid var(--hair);font-size:15px;font-weight:600}
-.pol-toc a{text-decoration:none}.pol-toc a:hover{color:var(--red)}
-
-@media(prefers-reduced-motion:reduce){.shot img{animation:none}html{scroll-behavior:auto}}
-@media(max-width:980px){.navlinks{display:none}.tel{margin-left:auto}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field{border-bottom:1px solid var(--hair)}.field.us{grid-column:1/-1}.pumps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.road .row{justify-content:flex-start}.navlinks{display:none}.tel{margin-left:auto}.road .wrap,.split,.qa{grid-template-columns:minmax(0,1fr)}.ledger a{grid-template-columns:minmax(0,1fr);gap:8px}.areas{grid-template-columns:minmax(0,1fr)}.areas div{border-right:0;margin-right:0;border-bottom:1px solid #cfd6dc;padding-bottom:20px}}
-@media(max-width:600px){.navin{gap:12px;flex-wrap:nowrap}.navin>.mark{flex-direction:column;align-items:flex-start;gap:3px;font-size:21px}.navin .truck{height:21px}.navin .btn{white-space:nowrap}.navin .btn{min-height:40px;padding:0 14px;font-size:15px}.tel{font-size:16px}.fields{grid-template-columns:minmax(0,1fr)}.field{border-right:0}.selector{grid-template-columns:repeat(3,minmax(0,1fr))}form{grid-template-columns:minmax(0,1fr)}.terms div{grid-template-columns:minmax(0,1fr);gap:2px}}
-/* distinct identity overrides */
-h1,h2,h3,.mark,.plate b,.g b,.facts b,.arrow,.callus,.pol-bar b{font-family:Chivo,"Big Shoulders Display",sans-serif!important;font-weight:800!important;letter-spacing:-.02em!important}
-h1{font-size:clamp(44px,7vw,96px)!important}
-h2{position:relative;padding-top:18px}
-h2::before{content:"";position:absolute;top:0;left:0;width:56px;height:6px;background:var(--red)}
-.btn,.btn.red{border-radius:999px!important}
-.facts{background:var(--asphalt)!important;color:#fff!important}
-.facts span{color:#c9d1d8!important}
-.facts li{border-right-color:#3a444d!important}
-.facts b{color:#fff}
-.facts svg{color:var(--lane)!important}
-.review{background:var(--asphalt)!important}
-.review .btn{color:var(--asphalt)!important}
-.field.us{background:var(--asphalt)!important}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="nv-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset=".12" stop-color="#fff"/><stop offset=".3" stop-color="#d9dde1"/><stop offset=".52" stop-color="#f7f8f9"/><stop offset=".7" stop-color="#b9bfc5"/><stop offset=".88" stop-color="#7f868d"/><stop offset="1" stop-color="#5b6168"/></linearGradient>
-<linearGradient id="nv-cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset="1" stop-color="#0c0c0d"/></linearGradient>
-<linearGradient id="nv-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#6c8ea8"/></linearGradient>
-<radialGradient id="nv-tyre"><stop offset=".45" stop-color="#9ca3aa"/><stop offset=".5" stop-color="#3a3a3c"/><stop offset=".62" stop-color="#151515"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
-<g id="nv-wheel"><circle r="34" fill="url(#nv-tyre)"/><g class="lug"><circle r="12" fill="#d0d4d8"/><circle cy="-19" r="4" fill="#d0d4d8"/><circle cy="19" r="4" fill="#d0d4d8"/><circle cx="-19" r="4" fill="#d0d4d8"/><circle cx="19" r="4" fill="#d0d4d8"/></g></g>
-<g id="nv-truck">
-<rect x="70" y="150" width="1110" height="196" rx="98" fill="url(#nv-chrome)" stroke="#5b6168" stroke-width="4"/>
-<g fill="#7d848b"><rect x="260" y="132" width="60" height="18" rx="3"/><rect x="560" y="132" width="60" height="18" rx="3"/><rect x="850" y="132" width="60" height="18" rx="3"/></g>
-<rect x="120" y="124" width="1010" height="8" fill="#7d848b"/>
-<rect x="180" y="236" width="890" height="16" fill="#d6001c"/>
-<g transform="translate(1080 196)"><rect width="64" height="64" transform="rotate(45 32 32)" fill="#d6001c" stroke="#fff" stroke-width="4"/></g>
-<rect x="60" y="344" width="1150" height="14" fill="#1a1a1a"/>
-<use href="#nv-wheel" x="190" y="360"/><use href="#nv-wheel" x="270" y="360"/><use href="#nv-wheel" x="350" y="360"/>
-<rect x="1180" y="300" width="80" height="20" fill="#2b2b2b"/><rect x="1196" y="352" width="70" height="10" fill="#1c2227"/>
-<path d="M1250 170 H1390 Q1410 170 1420 186 L1488 280 Q1496 292 1496 306 V352 H1250Z" fill="url(#nv-cab)"/>
-<path d="M1268 188 H1384 L1446 272 H1268Z" fill="url(#nv-glass)"/>
-<rect x="1250" y="290" width="246" height="8" fill="#d6001c"/>
-<rect x="1470" y="312" width="30" height="16" rx="3" fill="#f2c200"/>
-<rect x="1236" y="96" width="14" height="210" rx="6" fill="#bfc5cb"/>
-<rect x="1250" y="352" width="260" height="10" fill="#1c2227"/>
-<use href="#nv-wheel" x="1232" y="360"/><use href="#nv-wheel" x="1310" y="360"/><use href="#nv-wheel" x="1440" y="360"/>
-</g></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav aria-label="Main">
-  <div class="navin">
-    <a class="mark" href="#top" aria-label="AnimFuels home"><svg class="truck" viewBox="50 90 1470 308" aria-hidden="true"><use href="#nv-truck"/></svg><span>ANIMFUELS<b>.</b></span></a>
-    <div class="navlinks">
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a>
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="#services">Delivery</a>
-      <a href="#who">Who we supply</a>
-      <a href="#load">How it works</a>
+      <a href="#customers">Who we supply</a>
       <a href="#fuel">Fuel</a>
-    </div>
-    <a class="tel" href="tel:+13652934478" aria-label="Call 365 293 4478"><span class="tl">365 293 4478</span><span class="ts">Call</span></a>
-    <a class="btn red" href="#quote">Get pricing</a>
+      <a href="#brokers">Brokers</a>
+      <a href="services.html">Services</a>
+    </nav>
+    <a class="head-tel" href="tel:+13652934478"><span>Call </span>365&nbsp;293&nbsp;4478</a>
+    <a class="btn btn-red" href="#quote">Get pricing</a>
+    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="shot">
-    <img src="img/hero.jpg" width="1600" height="600" alt="Polished stainless fuel tank trailers lined up in a yard" fetchpriority="high">
-    <div class="plate"><b>ANIMFUELS</b><span>Fuel Supply, North America</span></div>
-  </div>
-  <div class="road">
-    <div class="wrap">
-      <h1><span class="ln">Gasoline and diesel</span> <span class="ln">for stations and fleets</span> <span class="ln">across <span class="hl">North America.</span></span></h1>
-      <p>Bulk delivery to your tanks and mobile fueling on site, for every location you run in Canada or the United States. Rack based pricing, deliveries on your schedule, and one person who knows your account and picks up the phone.</p>
-      <div class="row"><a class="btn red" href="#quote">Get pricing</a><a class="btn" href="#services">Our delivery services</a><a class="hcall" href="tel:+13652934478"><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>or call <b>365 293 4478</b></a></div>
-    </div>
-  </div>
-  <div class="lane" aria-hidden="true"></div>
-  <ul class="facts">
-    <li class="rv"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="drop" d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Gasoline and diesel</b><span>Regular to premium, clear and dyed diesel</span></li>
-    <li class="rv"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="spinme" d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Canada and the US</b><span>Every province and the lower 48</span></li>
-    <li class="rv"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="spark" d="M3 24l7-7 5 5 12-12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 10h7v7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Rack based pricing</b><span>Checked against the daily posted rack</span></li>
-    <li class="rv"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="hand" d="M16 16V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M16 16l5 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><b>Scheduled or on call</b><span>Tank delivery or mobile fueling</span></li>
-  </ul>
 </header>
 
-<section class="band" id="services">
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="rv head"><h2>Fuel delivered where you need it</h2><p class="soft">Into your tanks, or straight into your trucks and equipment on site.</p></div>
-    <div class="svc">
-      <article class="rv"><svg class="i-truck" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="40" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 30h24" stroke="var(--red)" stroke-width="5"/><path d="M46 28h6l6 8v12H46" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="52" r="5" fill="currentColor"/><circle cx="50" cy="52" r="5" fill="currentColor"/></svg><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></article>
-      <article class="rv"><svg class="i-pump" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 54V14a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v40" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 54h32" stroke="currentColor" stroke-width="4"/><rect class="screen" x="20" y="16" width="12" height="10" fill="var(--red)"/><path d="M38 24h6l8 8v16a4 4 0 0 1-8 0v-8h-6" fill="none" stroke="currentColor" stroke-width="4"/></svg><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></article>
-      <article class="rv"><svg class="i-cal" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 24h48M20 6v12M44 6v12" stroke="currentColor" stroke-width="4"/><path class="tick" d="M20 38l8 8 16-16" fill="none" stroke="var(--red)" stroke-width="5"/></svg><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you're running low. Either way, one contact handles it from order to invoice.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="who" style="background:var(--paper)">
-  <div class="wrap">
-    <div class="rv head"><h2>Who we supply</h2></div>
-    <div class="cards">
-      <article class="card rv"><img src="img/station.jpg" width="800" height="453" alt="A fuel station canopy lit up at night" loading="lazy"><div class="card-text"><h3>Gas stations</h3><p>Independent sites and small networks. Steady supply through our partners, on a schedule that fits your tanks, branded or unbranded.</p><a class="btn red" href="#quote">Price my station</a></div></article>
-      <article class="card rv"><img src="img/fleet.jpg" width="800" height="453" alt="A tanker truck hauling bulk fuel" loading="lazy"><div class="card-text"><h3>Fleets</h3><p>Trucking, delivery and municipal fleets. Diesel and gasoline delivered to your yard tanks, or fuelled truck by truck on site.</p><a class="btn red" href="#quote">Price my fleet</a></div></article>
-      <article class="card rv"><img src="img/equipment.jpg" width="800" height="453" alt="An excavator working on a construction site" loading="lazy"><div class="card-text"><h3>Construction and farms</h3><p>Mobile fueling for excavators, tractors and generators where they work, plus dyed diesel for off road equipment.</p><a class="btn red" href="#quote">Price my site</a></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="band bol" id="load">
-  <div class="wrap">
-    <div class="rv head"><h2>How it works</h2><p class="soft">Getting fuel from us takes one call or one form. We handle the rest.</p></div>
-    <div class="doc">
-      <div class="flow" aria-hidden="true"><i></i></div>
-      <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-        <div class="field"><small>Step 1</small><strong>Tell us what you need</strong><p>Your locations, the grades you use and roughly how much you go through each month. We come back with pricing within one business day.</p></div>
-        <div class="field"><small>Step 2</small><strong>We set your price and schedule</strong><p>Clear per litre pricing and a delivery plan that suits you, whether that's a regular schedule or a call when you're running low.</p></div>
-        <div class="field us"><small>Step 3</small><strong>Your fuel arrives</strong><p>Delivered into your tanks or straight into your trucks and equipment, with a clear invoice for every load and one contact for anything you need.</p></div>
+    <div class="hero-grid">
+      <h1 id="hero-title">Diesel and gasoline delivered across Ontario</h1>
+      <div class="hero-side">
+        <p>Bulk delivery into your tanks and mobile fueling on site, for gas stations, trucking fleets, contractors and farms. Priced off the daily rack, with one person who knows your account.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="#quote">Get pricing</a>
+          <a class="btn" href="tel:+13652934478">Call 365&nbsp;293&nbsp;4478</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band acct">
-  <div class="wrap split">
-    <div>
-      <h2>An account that runs itself</h2>
-      <p class="soft" style="margin-top:18px;max-width:44ch">Less paperwork for your office. Every litre we deliver is accounted for, and the numbers come to you without chasing anyone.</p>
-      <div style="margin-top:26px"><a class="btn red" href="#quote">Open an account</a></div>
-    </div>
-    <ul class="ticks">
-      <li class="rv"><b>An invoice for every load</b><span>Litres, grade, site and price on each one.</span></li>
-      <li class="rv"><b>Monthly statements by site</b><span>See what every station, yard or job site used.</span></li>
-      <li class="rv"><b>Mobile fueling by unit</b><span>Each truck or machine we fill is logged on the ticket.</span></li>
-      <li class="rv"><b>Pre-authorized debit</b><span>Paid automatically on the terms in your agreement.</span></li>
-      <li class="rv"><b>One contact</b><span>The same person handles your orders, questions and changes.</span></li>
+    <img class="hero-photo" src="img/hero.jpg" width="1600" height="600" alt="Stainless steel fuel tank trailers parked in a yard" fetchpriority="high">
+    <ul class="facts">
+      <li><b>87, 89 and 91 gasoline</b><span>Plus clear and dyed diesel</span></li>
+      <li><b>Rack-based pricing</b><span>Checked against the daily posted rack</span></li>
+      <li><b>Scheduled or on call</b><span>Tank delivery or mobile fueling</span></li>
+      <li><b>Pricing in one business day</b><span>From one call or one form</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band" id="fuel">
-  <div class="wrap pumps">
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="services-title">Fuel delivered where you need it</h2>
+      <p>Into your tanks, or straight into your trucks and equipment on site.</p>
+    </div>
+    <div class="rows">
+      <div class="row"><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></div>
+      <div class="row"><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></div>
+      <div class="row"><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you’re running low. Either way, one contact handles it from order to invoice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="concrete" id="customers" aria-labelledby="customers-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="customers-title">Who we supply</h2>
+      <p>Stations, fleets, job sites and farms that need fuel on a schedule they can count on.</p>
+    </div>
+    <div class="customers">
+      <article class="customer">
+        <img src="img/station.jpg" width="800" height="453" alt="A gas station forecourt with pumps under a canopy" loading="lazy">
+        <h3>Gas stations</h3>
+        <p>Independent sites and small networks. Steady supply through our partners, on a schedule that fits your tanks, branded or unbranded.</p>
+        <a class="link" href="#quote">Price my station</a>
+      </article>
+      <article class="customer">
+        <img src="img/fleet.jpg" width="800" height="453" alt="A transport truck on a highway beside a field" loading="lazy">
+        <h3>Trucking fleets</h3>
+        <p>Trucking, delivery and municipal fleets. Diesel and gasoline delivered to your yard tanks, or fuelled truck by truck on site.</p>
+        <a class="link" href="#quote">Price my fleet</a>
+      </article>
+      <article class="customer">
+        <img src="img/equipment.jpg" width="800" height="453" alt="An excavator on a construction site" loading="lazy">
+        <h3>Contractors and farms</h3>
+        <p>Mobile fueling for excavators, tractors and generators where they work, plus dyed diesel for off-road equipment.</p>
+        <a class="link" href="#quote">Price my site</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="how-title">How ordering works</h2>
+      <p>Getting fuel from us takes one call or one form. We handle the rest.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Tell us what you need</h3><p>Your locations, the grades you use and roughly how much you go through each month. We come back with pricing within one business day.</p></li>
+      <li><h3>We set your price and schedule</h3><p>Clear per-litre pricing and a delivery plan that suits you, whether that’s a regular schedule or a call when you’re running low.</p></li>
+      <li><h3>Your fuel arrives</h3><p>Delivered into your tanks or straight into your trucks and equipment, with a clear invoice for every load and one contact for anything you need.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="night" id="fuel" aria-labelledby="fuel-title">
+  <div class="wrap split">
     <div>
-      <h2>Every grade at the pump, plus diesel for the yard</h2>
-      <p class="soft" style="margin-top:18px;max-width:46ch">Quoted per litre, delivered, against the daily rack, so you can check our number against the market any morning. Through our supply partners we deliver branded fuel that meets each brand's standards and signage, and unbranded fuel for sites that run their own image.</p>
+      <h2 id="fuel-title">Every grade at the pump, plus diesel for the yard</h2>
+      <p class="lead">Quoted per litre, delivered, against the daily rack, so you can check our number against the market any morning.</p>
+      <p class="lead">Through our supply partners we deliver branded fuel that meets each brand’s standards and signage, and unbranded fuel for sites that run their own image.</p>
     </div>
-    <div class="selector" role="img" aria-label="Fuel grades supplied: regular 87, mid grade 89, premium 91, clear diesel, dyed diesel">
-      <div class="g" style="background:#1f8f3a"><b>87</b><span>Regular</span></div>
-      <div class="g" style="background:#d99a00"><b>89</b><span>Mid grade</span></div>
-      <div class="g" style="background:#d6001c"><b>91</b><span>Premium</span></div>
-      <div class="g" style="background:#4a5058"><b>D</b><span>Clear diesel</span></div>
-      <div class="g" style="background:#b0175b"><b>D</b><span>Dyed diesel</span></div>
-      <p class="sel-note">Dyed diesel is for farm, construction and off road equipment only.</p>
-    </div>
+    <dl class="grades">
+      <div class="grade"><dt class="num">87</dt><dd><b>Regular gasoline</b></dd></div>
+      <div class="grade"><dt class="num">89</dt><dd><b>Mid-grade gasoline</b></dd></div>
+      <div class="grade"><dt class="num">91</dt><dd><b>Premium gasoline</b></dd></div>
+      <div class="grade"><dt><small>Clear</small></dt><dd><b>Clear diesel</b><span>For trucks and on-road vehicles</span></dd></div>
+      <div class="grade"><dt><small>Dyed</small></dt><dd><b>Dyed diesel</b><span>For farm, construction and off-road equipment only</span></dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band dark">
-  <div class="wrap">
-    <div class="rv head"><h2>Across North America</h2><p class="soft">Coast to coast, on both sides of the border.</p></div>
-    <div class="areas rv">
-      <div><span class="tag on">Canada</span><h3>Every province</h3><p>From the GTA and Montreal to the Prairies, BC and Atlantic Canada.</p></div>
-      <div><span class="tag on">United States</span><h3>Lower 48</h3><p>Branded and unbranded supply at terminals across the country.</p></div>
-      <div><span class="tag on">Multi-site</span><h3>One account</h3><p>Stations or fleets in both countries, on one contact and one set of terms.</p></div>
+<section id="account" aria-labelledby="account-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="account-title">Billing without the paperwork</h2>
+      <p class="lead">Every litre we deliver is accounted for, and the numbers come to you without chasing anyone.</p>
+      <a class="btn btn-red" href="#quote">Open an account</a>
     </div>
+    <dl class="ledger">
+      <div><dt>An invoice for every load</dt><dd>Litres, grade, site and price on each one.</dd></div>
+      <div><dt>Monthly statements by site</dt><dd>See what every station, yard or job site used.</dd></div>
+      <div><dt>Mobile fueling by unit</dt><dd>Each truck or machine we fill is logged on the ticket.</dd></div>
+      <div><dt>Pre-authorized debit</dt><dd>Paid automatically on the terms in your agreement.</dd></div>
+      <div><dt>One contact</dt><dd>The same person handles your orders, questions and changes.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="band">
+<section class="concrete" id="questions" aria-labelledby="questions-title">
   <div class="wrap">
-    <div class="rv head"><h2>Straight answers</h2></div>
-    <div class="rv qa">
-      <div><b>Who delivers?</b><p>Dedicated, licensed petroleum fleets coordinated directly through our logistics desk. You have a single point of contact from terminal dispatch to drop.</p></div>
-      <div><b>How does billing work?</b><p>An invoice per load, paid by pre-authorized debit before dispatch, under the terms in your agreement.</p></div>
-      <div><b>How do I know the price is fair?</b><p>Rack-plus pricing: the terminal rack price on the day, plus a stated supply margin and freight, shown on every invoice.</p></div>
-      <div><b>Is there a minimum?</b><p>Supply agreements are tailored to your site's storage capacity and monthly volume. Share your monthly litre requirements for a custom supply schedule.</p></div>
+    <div class="sec-head">
+      <h2 id="questions-title">Questions buyers ask us</h2>
     </div>
+    <dl class="qa">
+      <div><dt>Who delivers?</dt><dd>Dedicated, licensed petroleum fleets coordinated directly through our logistics desk. You have a single point of contact from terminal dispatch to drop.</dd></div>
+      <div><dt>How does billing work?</dt><dd>An invoice per load, paid by pre-authorized debit before dispatch, under the terms in your agreement.</dd></div>
+      <div><dt>How do I know the price is fair?</dt><dd>Rack-plus pricing: the terminal rack price on the day, plus a stated supply margin and freight, shown on every invoice.</dd></div>
+      <div><dt>Is there a minimum?</dt><dd>Supply agreements are tailored to your site’s storage capacity and monthly volume. Share your monthly litre requirements for a custom supply schedule.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="review">
+<section class="review" aria-labelledby="review-title">
   <div class="wrap">
-    <div><h3>Station owners: is your supply deal still the right one?</h3><p>Benchmark your current fuel supply. Submit a recent terminal or delivery invoice for a confidential landed-cost comparison.</p></div>
+    <div>
+      <h2 id="review-title">Station owners: is your supply deal still the right one?</h2>
+      <p>Send us a recent terminal or delivery invoice and we’ll prepare a confidential landed-cost comparison.</p>
+    </div>
     <a class="btn" href="#quote">Request a supply review</a>
   </div>
 </section>
 
-<section class="band quote" id="quote">
+<section id="quote" aria-labelledby="quote-title">
   <div class="wrap split">
-    <div class="q-side">
-      <h2>Get pricing</h2>
-      <p class="soft" style="margin:18px 0 28px;max-width:40ch">Tell us what you burn and where. We'll come back within one business day.</p>
-      <a class="callus" href="tel:+13652934478">365 293 4478</a>
-      <p style="margin-top:14px"><a href="mailto:kingsleyanim115@gmail.com" style="font-weight:600">kingsleyanim115@gmail.com</a></p>
-      <p class="soft" style="margin-top:6px">Toronto, Ontario</p>
+    <div>
+      <h2 id="quote-title">Get pricing</h2>
+      <p class="lead">Tell us what you burn and where. We’ll come back within one business day.</p>
+      <a class="callus num" href="tel:+13652934478">365 293 4478</a>
+      <div class="contact-lines">
+        <a class="link" href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a>
+        <span class="muted">Toronto, Ontario</span>
+      </div>
     </div>
     <form id="form" novalidate>
-      <label>Name<input id="f-name" autocomplete="name" required></label>
-      <label>Company<input id="f-co" autocomplete="organization"></label>
-      <label>Email<input id="f-email" type="email" autocomplete="email" required></label>
-      <label>Phone<input id="f-phone" type="tel" autocomplete="tel"></label>
-      <label>I'm a<select id="f-type"><option>Station owner</option><option>Fleet or commercial buyer</option><option>Broker or agent</option><option>Something else</option></select></label>
-      <label>I need<select id="f-need"><option>Bulk delivery to my tanks</option><option>Mobile fueling on site</option><option>Both</option><option>Not sure yet</option></select></label>
-      <label class="full">Litres a month<input id="f-vol" inputmode="numeric" placeholder="150000"></label>
-      <label class="full">Where, and which fuel<textarea id="f-msg" placeholder="City, number of sites or tanks, grades you need"></textarea></label>
-      <div class="full send"><button class="btn red" type="submit">Send</button><small class="soft">Your details are used only to prepare your quote. See our <a href="#privacy">privacy policy</a>.</small></div>
-      <div class="done" id="done" role="status"><b>Your email app should open with this message.</b> If it doesn't, copy it and send it to kingsleyanim115@gmail.com.<pre id="sum"></pre><button class="btn" type="button" id="copy">Copy message</button></div>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"></label>
+      <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email"></label>
+      <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label>I’m a<select id="f-type" name="type"><option>Station owner</option><option>Fleet or commercial buyer</option><option>Broker or agent</option><option>Something else</option></select></label>
+      <label>I need<select id="f-need" name="need"><option>Bulk delivery to my tanks</option><option>Mobile fueling on site</option><option>Both</option><option>Not sure yet</option></select></label>
+      <label class="full">Litres a month<input id="f-vol" name="litres" inputmode="numeric" autocomplete="off" placeholder="e.g. 150000"></label>
+      <label class="full">Where, and which fuel<textarea id="f-msg" name="details" placeholder="City, number of sites or tanks, grades you need…"></textarea></label>
+      <p class="err full" id="e-name" hidden>Enter your name so we know who to reply to.</p>
+      <p class="err full" id="e-email" hidden>Enter your email so we can send your pricing.</p>
+      <div class="full send"><button class="btn btn-red" type="submit">Send pricing request</button><small>Your details are used only to prepare your quote. See our <a class="link" href="#privacy">privacy policy</a>.</small></div>
+      <div class="done" id="done" role="status" aria-live="polite"><b>Your email app should open with this message.</b> If it doesn’t, copy it and send it to kingsleyanim115@gmail.com.<pre id="sum"></pre><button class="btn" type="button" id="copy">Copy message</button></div>
     </form>
   </div>
 </section>
 
-<section class="band brokers" id="brokers" style="background:var(--paper)">
+<section class="concrete" id="brokers" aria-labelledby="brokers-title">
   <div class="wrap split">
     <div>
-      <h3>For brokers who already have buyers</h3>
-      <p class="soft" style="margin-top:18px;max-width:46ch">Most fuel brokers get cut out after the first deal. Our agreement is written so that doesn't happen. Register a customer with us and they stay yours.</p>
-      <p style="margin-top:18px;max-width:46ch"><b>Have a customer in mind?</b> Reach out and we'll be glad to walk you through everything by phone or email.</p>
-      <div style="margin-top:26px"><a class="btn red" href="#quote">Talk to us about a partnership</a></div>
+      <h2 id="brokers-title">For brokers who already have buyers</h2>
+      <p class="lead">Most fuel brokers get cut out after the first deal. Our agreement is written so that doesn’t happen. Register a customer with us and they stay yours.</p>
+      <p style="margin:-8px 0 28px;max-width:44ch"><b>Have a customer in mind?</b> Reach out and we’ll walk you through everything by phone or email.</p>
+      <a class="btn btn-red" href="#quote">Talk to us about a partnership</a>
     </div>
-    <div class="terms">
-      <div><b>Registration</b><span>Each customer you bring is listed on a signed schedule with their site and start date.</span></div>
-      <div><b>Protection</b><span>We never sell to your registered customers around you, during the agreement or after it ends.</span></div>
-      <div><b>Your fee</b><span>A fixed amount per litre, set in writing, paid monthly on what they lift.</span></div>
-      <div><b>Statements</b><span>Litres by customer every month, and the right to check the records.</span></div>
-    </div>
+    <dl class="ledger">
+      <div><dt>Registration</dt><dd>Each customer you bring is listed on a signed schedule with their site and start date.</dd></div>
+      <div><dt>Protection</dt><dd>We never sell to your registered customers around you, during the agreement or after it ends.</dd></div>
+      <div><dt>Your fee</dt><dd>A fixed amount per litre, set in writing, paid monthly on what they lift.</dd></div>
+      <div><dt>Statements</dt><dd>Litres by customer every month, and the right to check the records.</dd></div>
+    </dl>
   </div>
 </section>
+</main>
 
-<footer class="band">
+<footer class="site-foot">
   <div class="wrap">
-    <div>
-      <a class="mark" href="#top" aria-label="AnimFuels home"><svg class="truck" viewBox="50 90 1470 308" aria-hidden="true"><use href="#nv-truck"/></svg><span>ANIMFUELS.</span></a>
-      <small>&copy; <span id="yr">2026</span> AnimFuels, North America.</small>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a>
+        <p>Diesel and gasoline delivery for stations, fleets, contractors and farms. Toronto, Ontario.</p>
+      </div>
+      <ul>
+        <li><a href="#services">Delivery</a></li>
+        <li><a href="#customers">Who we supply</a></li>
+        <li><a href="#fuel">Fuel</a></li>
+        <li><a href="#brokers">Brokers</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+      <ul>
+        <li><a href="tel:+13652934478">365 293 4478</a></li>
+        <li><a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a></li>
+        <li><a href="#privacy">Privacy policy</a></li>
+      </ul>
     </div>
-    <ul><li><a href="#services">Delivery</a></li><li><a href="#who">Who we supply</a></li><li><a href="#fuel">Fuel</a></li><li><a href="#brokers">Brokers</a></li><li><a href="tel:+13652934478">365 293 4478</a></li><li><a href="#privacy">Privacy policy</a></li></ul>
+    <p class="foot-base">&copy; <span id="yr">2026</span> AnimFuels. Toronto, Ontario.</p>
   </div>
 </footer>
 
 <section class="policy" id="privacy" aria-labelledby="pol-title">
-  <div class="pol-bar"><b>ANIMFUELS.</b><a class="btn" href="#top">Back to site</a></div>
+  <div class="pol-bar"><div class="wrap"><a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a><a class="btn" href="#top">Back to site</a></div></div>
   <div class="pol-body">
     <h2 id="pol-title">Privacy policy</h2>
     <p class="pol-date">Effective November 29, 2026</p>
@@ -552,28 +303,29 @@ h2::before{content:"";position:absolute;top:0;left:0;width:56px;height:6px;backg
 
     <h3>Changes to this policy</h3>
     <p>We may update this policy as our services or the law change. The effective date at the top shows when it last changed, and we'll tell account customers directly about any significant change.</p>
-    <div style="margin-top:36px"><a class="btn red" href="#top">Back to site</a></div>
+    <div style="margin-top:36px"><a class="btn btn-red" href="#top">Back to site</a></div>
   </div>
 </section>
 
 <script>
 {
-  document.documentElement.classList.add('js');
-  const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
-  const ft=document.querySelector('footer');
-  const ftObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ft.classList.add('go');ftObs.disconnect()}})},{threshold:.3});
-  ft&&ftObs.observe(ft);
-  const form=document.getElementById('form'),done=document.getElementById('done'),sum=document.getElementById('sum');
+  const root=document.documentElement;
+  root.classList.add('js');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
   document.getElementById('yr').textContent=new Date().getFullYear();
-  const seen=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');seen.unobserve(e.target)}})},{threshold:.4});
-  [document.querySelector('.doc'),document.querySelector('.selector')].forEach(el=>el&&seen.observe(el));
 
+  const head=document.querySelector('.site-head'),menu=document.querySelector('.menu-btn');
+  menu.addEventListener('click',()=>{const open=head.classList.toggle('nav-open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{head.classList.remove('nav-open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}));
+
+  const form=document.getElementById('form'),done=document.getElementById('done'),sum=document.getElementById('sum');
   const v=id=>document.getElementById(id).value.trim();
+  const need=(id,err)=>{const ok=!!v(id);document.getElementById(err).hidden=ok;document.getElementById(id).setAttribute('aria-invalid',!ok);return ok};
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!v('f-name')){document.getElementById('f-name').focus();return}
-    if(!v('f-email')){document.getElementById('f-email').focus();return}
+    const okName=need('f-name','e-name'),okEmail=need('f-email','e-email');
+    if(!okName){document.getElementById('f-name').focus();return}
+    if(!okEmail){document.getElementById('f-email').focus();return}
     const body=['Name: '+v('f-name'),'Company: '+v('f-co'),'Email: '+v('f-email'),'Phone: '+v('f-phone'),'Type: '+v('f-type'),'Need: '+v('f-need'),'Litres a month: '+v('f-vol'),'Details: '+v('f-msg')].join('\n');
     sum.textContent=body;
     done.classList.add('show');
