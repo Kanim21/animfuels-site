@@ -241,6 +241,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .site-foot li a:hover,.foot-base a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:4px}
 .foot-tel{font-weight:800;font-size:22px;color:#fff!important}
 .foot-base{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:18px;padding-bottom:24px;border-top:1px solid rgba(255,255,255,.22)}
+.foot-base span{color:var(--yellow)}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:28px}.foot-truck{width:170%;right:-95%;bottom:70px}}
 
 /* Service icons */
