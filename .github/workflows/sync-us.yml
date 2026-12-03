@@ -1,0 +1,42 @@
+name: Publish USA site (animfuels.com)
+
+# animfuels.ca is served straight from this repo by GitHub Pages.
+# The USA build lives in _us/ (hidden from Pages because of the leading "_")
+# and is copied, with the shared CSS, favicon and images, to
+# Kanim21/animfuels-us, which GitHub Pages serves at animfuels.com.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-us
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check built pages match their sources
+        run: python3 _src/build.py --check
+
+      - name: Push USA site
+        env:
+          KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/id -o StrictHostKeyChecking=accept-new"
+          git clone -q --depth 1 git@github.com:Kanim21/animfuels-us.git out
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp _us/*.html site.css favicon.svg out/
+          cp -R img out/img
+          echo "animfuels.com" > out/CNAME
+          cd out
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="animfuels-sync" -c user.email="actions@users.noreply.github.com" commit -q -m "Publish from animfuels-site ${GITHUB_SHA::7}"
+          git push -q origin HEAD

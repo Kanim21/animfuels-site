@@ -360,3 +360,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .navy .title-bar{background:var(--yellow)}
 .brand .i{position:relative;display:inline-block}
 .brand .i svg{position:absolute;left:50%;top:.02em;transform:translateX(-50%);width:.28em;height:.36em}
+
+/* Top strip: phone + country switcher (both sites) */
+.topstrip{background:var(--navy);color:var(--navy-ink);font-size:14px;position:relative;z-index:31}
+.topstrip-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);min-height:44px}
+.strip-tel{display:inline-flex;align-items:center;min-height:44px;color:var(--navy-ink);text-decoration:none;font-weight:600}
+.strip-tel:hover{color:var(--yellow)}
+.country{display:flex;gap:4px;margin-left:auto}
+.country a{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;color:var(--navy-muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;touch-action:manipulation;transition:color .15s,background-color .15s,border-color .15s}
+.country a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.country a[aria-current]{color:#fff;border-bottom-color:var(--yellow);background:rgba(255,255,255,.08)}
+.country .flag{width:24px;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.35);flex:none}
+.topstrip :focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+@media (max-width:420px){.strip-call{display:none}.country a{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.country a{transition:none}}

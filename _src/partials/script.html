@@ -1,0 +1,27 @@
+<script>
+{
+  document.documentElement.classList.add('js');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  const rail=document.querySelector('.rail'),menu=document.querySelector('.menu-btn');
+  const close=()=>{rail.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+  menu.addEventListener('click',()=>{const open=rail.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('open')){close();menu.focus()}});
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',close));
+  // Country switcher keeps the section you were reading
+  document.querySelectorAll('.country a:not([aria-current])').forEach(a=>a.addEventListener('click',()=>{
+    if(location.hash&&location.hash!=='#privacy')a.href=a.href.split('#')[0]+location.hash;
+  }));
+  const items=document.querySelectorAll('[data-reveal],[data-in]');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    items.forEach(el=>io.observe(el));
+    const links=[...document.querySelectorAll('#nav a[href^="#"]')];
+    if(links.length){
+      const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+      links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)spy.observe(s)});
+    }
+  }else items.forEach(el=>el.classList.add('in'));
+/*FORM*/
+}
+</script>
