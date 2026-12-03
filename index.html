@@ -27,14 +27,14 @@
 <rect x="70" y="150" width="1110" height="196" rx="98" fill="url(#nv-chrome)" stroke="#5b6168" stroke-width="4"/>
 <g fill="#7d848b"><rect x="260" y="132" width="60" height="18" rx="3"/><rect x="560" y="132" width="60" height="18" rx="3"/><rect x="850" y="132" width="60" height="18" rx="3"/></g>
 <rect x="120" y="124" width="1010" height="8" fill="#7d848b"/>
-<rect x="180" y="236" width="890" height="16" fill="#1f6fd1"/>
-<g transform="translate(1080 196)"><rect width="64" height="64" transform="rotate(45 32 32)" fill="#1f6fd1" stroke="#fff" stroke-width="4"/></g>
+<rect x="180" y="236" width="890" height="16" fill="#d6001c"/>
+<g transform="translate(1080 196)"><rect width="64" height="64" transform="rotate(45 32 32)" fill="#d6001c" stroke="#fff" stroke-width="4"/></g>
 <rect x="60" y="344" width="1150" height="14" fill="#1a1a1a"/>
 <use href="#nv-wheel" x="190" y="360"/><use href="#nv-wheel" x="270" y="360"/><use href="#nv-wheel" x="350" y="360"/>
 <rect x="1180" y="300" width="80" height="20" fill="#2b2b2b"/><rect x="1196" y="352" width="70" height="10" fill="#1c2227"/>
 <path d="M1250 170 H1390 Q1410 170 1420 186 L1488 280 Q1496 292 1496 306 V352 H1250Z" fill="url(#nv-cab)"/>
 <path d="M1268 188 H1384 L1446 272 H1268Z" fill="url(#nv-glass)"/>
-<rect x="1250" y="290" width="246" height="8" fill="#1f6fd1"/>
+<rect x="1250" y="290" width="246" height="8" fill="#d6001c"/>
 <rect x="1470" y="312" width="30" height="16" rx="3" fill="#f2c200"/>
 <rect x="1236" y="96" width="14" height="210" rx="6" fill="#bfc5cb"/>
 <rect x="1250" y="352" width="260" height="10" fill="#1c2227"/>
@@ -88,9 +88,9 @@
       <p class="sec-lead">Into your tanks, or straight into your trucks and equipment on site.</p>
     </div>
     <div class="services">
-      <article data-reveal><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></article>
-      <article data-reveal style="--d:.12s"><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></article>
-      <article data-reveal style="--d:.24s"><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you’re running low. Either way, one contact handles it from order to invoice.</p></article>
+      <article data-reveal><svg class="i-truck" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="40" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 30h24" stroke="#d6001c" stroke-width="5"/><path d="M46 28h6l6 8v12H46" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="18" cy="52" r="5" fill="currentColor"/><circle cx="50" cy="52" r="5" fill="currentColor"/></svg><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></article>
+      <article data-reveal style="--d:.12s"><svg class="i-pump" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 54V14a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v40" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 54h32" stroke="currentColor" stroke-width="4"/><rect class="screen" x="20" y="16" width="12" height="10" fill="#d6001c"/><path d="M38 24h6l8 8v16a4 4 0 0 1-8 0v-8h-6" fill="none" stroke="currentColor" stroke-width="4"/></svg><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></article>
+      <article data-reveal style="--d:.24s"><svg class="i-cal" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 24h48M20 6v12M44 6v12" stroke="currentColor" stroke-width="4"/><path class="tick" d="M20 38l8 8 16-16" fill="none" stroke="#d6001c" stroke-width="5"/></svg><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you’re running low. Either way, one contact handles it from order to invoice.</p></article>
     </div>
   </div>
 </section>
@@ -247,14 +247,27 @@
 </section>
 </main>
 
-<footer class="site-foot">
-  <div class="inner">
-    <span class="copy">&copy; <span id="yr">2026</span> AnimFuels. Diesel and gasoline delivery, Toronto, Ontario.</span>
-    <a href="tel:+13652934478">365 293 4478</a>
-    <a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a>
-    <a href="services.html">Services</a>
-    <a href="#privacy">Privacy policy</a>
+<footer class="site-foot" data-in>
+  <svg class="foot-truck" viewBox="50 90 1470 308" aria-hidden="true"><use href="#nv-truck"/></svg>
+  <div class="inner foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="AnimFuels home"><span class="word">ANIMFUELS<b>.</b></span></a>
+      <p>Diesel and gasoline delivery for stations, fleets, contractors and farms. Toronto, Ontario.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="foot-h">Site</p>
+      <ul><li><a href="#services">Delivery</a></li><li><a href="#customers">Who we supply</a></li><li><a href="#how">How ordering works</a></li><li><a href="#fuel">Fuel grades</a></li><li><a href="#account">Billing</a></li><li><a href="#brokers">Brokers</a></li><li><a href="services.html">Services</a></li></ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul>
+        <li><a class="foot-tel num" href="tel:+13652934478">365 293 4478</a></li>
+        <li><a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a></li>
+        <li><a href="#privacy">Privacy policy</a></li>
+      </ul>
+    </div>
   </div>
+  <div class="inner foot-base"><span>&copy; <span id="yr">2026</span> AnimFuels. Toronto, Ontario.</span></div>
 </footer>
 
 <div class="callbar">
@@ -337,7 +350,7 @@
   const close=()=>{rail.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
   menu.addEventListener('click',()=>{const open=rail.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',close));
-  const items=document.querySelectorAll('[data-reveal]');
+  const items=document.querySelectorAll('[data-reveal],[data-in]');
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
     items.forEach(el=>io.observe(el));
