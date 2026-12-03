@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | AnimFuels</title>
+<style>
+  :root{--ink:#14202b;--muted:#5b6876;--line:#e3e8ee;--bg:#f7f9fb;--accent:#c8102e;--navy:#0d2238}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+  a{color:var(--navy)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px}
+  .brand{font-weight:800;letter-spacing:.06em;text-decoration:none;color:var(--navy)}
+  .brand b{color:var(--accent)}
+  nav a{margin-left:18px;text-decoration:none;font-size:15px}
+  .hero{background:var(--navy);color:#fff;padding:72px 6vw}
+  .hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.15;margin:0 0 16px;max-width:18ch}
+  .hero p{max-width:60ch;font-size:18px;opacity:.9;margin:0 0 24px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 22px;border-radius:6px;text-decoration:none;font-weight:600}
+  section{padding:56px 6vw}
+  section.alt{background:var(--bg)}
+  h2{font-size:28px;margin:0 0 12px}
+  .lede{color:var(--muted);max-width:62ch;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card p{margin:0;color:var(--muted)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .steps li{counter-increment:s;padding-left:48px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .contact{background:var(--navy);color:#fff}
+  .contact a{color:#fff}
+  footer{padding:28px 6vw;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  @media (max-width:600px){nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">ANIMFUELS<b>.</b></a>
+  <nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="index.html#quote">Get a quote</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Fuel delivered where your business needs it</h1>
+  <p>Bulk delivery to your tanks, fueling on site for your equipment, and a regular schedule that keeps your operation running.</p>
+  <a class="btn" href="index.html#quote">Request a quote</a>
+</div>
+
+<section>
+  <h2>What we provide</h2>
+  <p class="lede">Choose one service or combine them. Every order is confirmed with you before delivery.</p>
+  <div class="grid">
+    <div class="card"><h3>Bulk delivery</h3><p>Gasoline and diesel delivered straight to your storage tanks, sized to your monthly use.</p></div>
+    <div class="card"><h3>Mobile fueling</h3><p>We come to your site and fuel vehicles, generators or equipment where they are parked or working.</p></div>
+    <div class="card"><h3>Scheduled or on-call</h3><p>Set a regular delivery route, or call when you need fuel and we will confirm a time.</p></div>
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Who we supply</h2>
+  <p class="lede">Our customers run on fuel every day, and we plan around how they operate.</p>
+  <div class="grid">
+    <div class="card"><h3>Gas stations and dealers</h3><p>Supply that fits your site, with unbranded options and pricing you can plan around.</p></div>
+    <div class="card"><h3>Fleets and transport</h3><p>Fueling for trucks, vans and service vehicles, with invoices that match each delivery.</p></div>
+    <div class="card"><h3>Construction, farms and industry</h3><p>Diesel and gasoline for equipment and machinery, on the schedule your work requires.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How ordering works</h2>
+  <p class="lede">Ordering is simple, and the payment terms are confirmed in writing with each quote.</p>
+  <ol class="steps">
+    <li><strong>Tell us what you need.</strong> Send the fuel type, the volume and where it should go.</li>
+    <li><strong>Get a written quote.</strong> We confirm the price, the delivery window and the payment terms before anything is dispatched.</li>
+    <li><strong>Receive your fuel.</strong> Each delivery comes with a delivery record that matches the invoice.</li>
+  </ol>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Talk to us</h2>
+  <p>Call <a href="tel:+13652934478">+1 365 293 4478</a> or email <a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a>. We will reply with a quote for your site.</p>
+</section>
+
+<footer>&copy; <span id="yr">2026</span> AnimFuels, North America.</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
