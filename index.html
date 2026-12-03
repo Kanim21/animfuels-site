@@ -5,107 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimFuels | Diesel and gasoline delivery in Ontario</title>
 <meta name="description" content="AnimFuels delivers diesel and gasoline to gas stations, trucking fleets, contractors and farms in Ontario. Bulk tank delivery and mobile fueling, priced off the daily rack.">
-<meta name="theme-color" content="#fbfbfa">
+<meta name="theme-color" content="#12223a">
 <meta property="og:title" content="AnimFuels | Diesel and gasoline delivery in Ontario">
 <meta property="og:description" content="Bulk tank delivery and mobile fueling for stations, fleets, contractors and farms.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services">Delivery</a>
-      <a href="#customers">Who we supply</a>
-      <a href="#fuel">Fuel</a>
-      <a href="#brokers">Brokers</a>
-      <a href="services.html">Services</a>
-    </nav>
-    <a class="head-tel" href="tel:+13652934478"><span>Call </span>365&nbsp;293&nbsp;4478</a>
-    <a class="btn btn-primary" href="#quote">Get pricing</a>
-    <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<header class="rail" id="top">
+  <a class="brand" href="#top" aria-label="AnimFuels home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e2672b"/><path d="M17 7c4 5.2 7 9 7 12.6a7 7 0 0 1-14 0C10 16 13 12.2 17 7z" fill="#12223a"/></svg>AnimFuels</a>
+  <nav class="rail-nav" id="nav" aria-label="Main">
+    <a href="#services">Delivery</a>
+    <a href="#customers">Who we supply</a>
+    <a href="#how">How ordering works</a>
+    <a href="#fuel">Fuel grades</a>
+    <a href="#account">Billing</a>
+    <a href="#questions">Questions</a>
+    <a href="#brokers">Brokers</a>
+    <a href="services.html">Services page</a>
+  </nav>
+  <div class="rail-foot">
+    <a class="rail-tel num" href="tel:+13652934478"><small>Call us</small>365 293 4478</a>
+    <a class="btn btn-signal" href="#quote">Get pricing</a>
+    <p>Toronto, Ontario</p>
   </div>
+  <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
+  <div class="hero-media">
+    <img src="img/hero.jpg" width="1600" height="600" alt="Stainless steel fuel tank trailers parked in a yard" fetchpriority="high">
+    <div class="hero-copy inner">
       <h1 id="hero-title">Diesel and gasoline delivered across Ontario</h1>
-      <div class="hero-side">
-        <p>Bulk delivery into your tanks and mobile fueling on site, for gas stations, trucking fleets, contractors and farms. Priced off the daily rack, with one person who knows your account.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#quote">Get pricing</a>
-          <a class="btn" href="tel:+13652934478">Call 365&nbsp;293&nbsp;4478</a>
-        </div>
+      <p>Bulk delivery into your tanks and mobile fueling on site, for gas stations, trucking fleets, contractors and farms. Priced off the daily rack, with one person who knows your account.</p>
+      <div class="actions">
+        <a class="btn btn-signal" href="#quote">Get pricing</a>
+        <a class="btn" href="tel:+13652934478">Call 365&nbsp;293&nbsp;4478</a>
       </div>
     </div>
-    <img class="hero-photo" src="img/hero.jpg" width="1600" height="600" alt="Stainless steel fuel tank trailers parked in a yard" fetchpriority="high">
-    <ul class="facts">
-      <li><b>87, 89 and 91 gasoline</b><span>Plus clear and dyed diesel</span></li>
-      <li><b>Rack-based pricing</b><span>Checked against the daily posted rack</span></li>
-      <li><b>Scheduled or on call</b><span>Tank delivery or mobile fueling</span></li>
-      <li><b>Pricing in one business day</b><span>From one call or one form</span></li>
-    </ul>
+  </div>
+  <ul class="facts">
+    <li><b>87, 89 and 91 gasoline</b><span>Plus clear and dyed diesel</span></li>
+    <li><b>Rack-based pricing</b><span>Checked against the daily posted rack</span></li>
+    <li><b>Scheduled or on call</b><span>Tank delivery or mobile fueling</span></li>
+    <li><b>Pricing in one business day</b><span>From one call or one form</span></li>
+  </ul>
+</section>
+
+<section class="white" id="services" aria-labelledby="services-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="services-title">Fuel delivered where you need it</h2>
+      <p class="sec-lead">Into your tanks, or straight into your trucks and equipment on site.</p>
+    </div>
+    <div class="services">
+      <article data-reveal><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></article>
+      <article data-reveal style="--d:.12s"><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></article>
+      <article data-reveal style="--d:.24s"><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you’re running low. Either way, one contact handles it from order to invoice.</p></article>
+    </div>
   </div>
 </section>
 
-<section id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="services-title">Fuel delivered where you need it</h2>
-      <p>Into your tanks, or straight into your trucks and equipment on site.</p>
-    </div>
-    <div class="rows">
-      <div class="row"><h3>Bulk delivery</h3><p>Gasoline and diesel delivered into your station tanks or yard tanks, measured and invoiced per load.</p></div>
-      <div class="row"><h3>Mobile fueling</h3><p>We come to your yard or job site and fill your trucks, machines and generators where they sit, so your crews keep working.</p></div>
-      <div class="row"><h3>Scheduled or on call</h3><p>Set a regular delivery schedule, or call when you’re running low. Either way, one contact handles it from order to invoice.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="concrete" id="customers" aria-labelledby="customers-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="customers-title">Who we supply</h2>
-      <p>Stations, fleets, job sites and farms that need fuel on a schedule they can count on.</p>
+<section id="customers" aria-labelledby="customers-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="customers-title">Who we supply</h2>
+      <p class="sec-lead">Stations, fleets, job sites and farms that need fuel on a schedule they can count on.</p>
     </div>
     <div class="customers">
-      <article class="customer">
-        <img src="img/station.jpg" width="800" height="453" alt="A gas station forecourt with pumps under a canopy" loading="lazy">
-        <h3>Gas stations</h3>
-        <p>Independent sites and small networks. Steady supply through our partners, on a schedule that fits your tanks, branded or unbranded.</p>
-        <a class="link" href="#quote">Price my station</a>
+      <article class="customer" data-reveal>
+        <div class="frame"><img src="img/station.jpg" width="800" height="453" alt="A gas station forecourt with pumps under a canopy" loading="lazy"></div>
+        <div><h3>Gas stations</h3><p>Independent sites and small networks. Steady supply through our partners, on a schedule that fits your tanks, branded or unbranded.</p><a class="link" href="#quote">Price my station</a></div>
       </article>
-      <article class="customer">
-        <img src="img/fleet.jpg" width="800" height="453" alt="A transport truck on a highway beside a field" loading="lazy">
-        <h3>Trucking fleets</h3>
-        <p>Trucking, delivery and municipal fleets. Diesel and gasoline delivered to your yard tanks, or fuelled truck by truck on site.</p>
-        <a class="link" href="#quote">Price my fleet</a>
+      <article class="customer" data-reveal>
+        <div class="frame"><img src="img/fleet.jpg" width="800" height="453" alt="A transport truck on a highway beside a field" loading="lazy"></div>
+        <div><h3>Trucking fleets</h3><p>Trucking, delivery and municipal fleets. Diesel and gasoline delivered to your yard tanks, or fuelled truck by truck on site.</p><a class="link" href="#quote">Price my fleet</a></div>
       </article>
-      <article class="customer">
-        <img src="img/equipment.jpg" width="800" height="453" alt="An excavator on a construction site" loading="lazy">
-        <h3>Contractors and farms</h3>
-        <p>Mobile fueling for excavators, tractors and generators where they work, plus dyed diesel for off-road equipment.</p>
-        <a class="link" href="#quote">Price my site</a>
+      <article class="customer" data-reveal>
+        <div class="frame"><img src="img/equipment.jpg" width="800" height="453" alt="An excavator on a construction site" loading="lazy"></div>
+        <div><h3>Contractors and farms</h3><p>Mobile fueling for excavators, tractors and generators where they work, plus dyed diesel for off-road equipment.</p><a class="link" href="#quote">Price my site</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="how-title">How ordering works</h2>
-      <p>Getting fuel from us takes one call or one form. We handle the rest.</p>
+<section class="mist" id="how" aria-labelledby="how-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="how-title">How ordering works</h2>
+      <p class="sec-lead">Getting fuel from us takes one call or one form. We handle the rest.</p>
     </div>
-    <ol class="steps">
+    <ol class="track" data-reveal>
       <li><h3>Tell us what you need</h3><p>Your locations, the grades you use and roughly how much you go through each month. We come back with pricing within one business day.</p></li>
       <li><h3>We set your price and schedule</h3><p>Clear per-litre pricing and a delivery plan that suits you, whether that’s a regular schedule or a call when you’re running low.</p></li>
       <li><h3>Your fuel arrives</h3><p>Delivered into your tanks or straight into your trucks and equipment, with a clear invoice for every load and one contact for anything you need.</p></li>
@@ -113,76 +112,84 @@
   </div>
 </section>
 
-<section class="night" id="fuel" aria-labelledby="fuel-title">
-  <div class="wrap split">
-    <div>
-      <h2 id="fuel-title">Every grade at the pump, plus diesel for the yard</h2>
-      <p class="lead">Quoted per litre, delivered, against the daily rack, so you can check our number against the market any morning.</p>
-      <p class="lead">Through our supply partners we deliver branded fuel that meets each brand’s standards and signage, and unbranded fuel for sites that run their own image.</p>
+<section class="navy" id="fuel" aria-labelledby="fuel-title">
+  <div class="inner fuel-wrap">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="fuel-title">Every grade at the pump, plus diesel for the yard</h2>
+      <p class="sec-lead">Quoted per litre, delivered, against the daily rack, so you can check our number against the market any morning.</p>
+      <p class="sec-lead">Through our supply partners we deliver branded fuel that meets each brand’s standards and signage, and unbranded fuel for sites that run their own image.</p>
     </div>
-    <dl class="grades">
-      <div class="grade"><dt class="num">87</dt><dd><b>Regular gasoline</b></dd></div>
-      <div class="grade"><dt class="num">89</dt><dd><b>Mid-grade gasoline</b></dd></div>
-      <div class="grade"><dt class="num">91</dt><dd><b>Premium gasoline</b></dd></div>
-      <div class="grade"><dt><small>Clear</small></dt><dd><b>Clear diesel</b><span>For trucks and on-road vehicles</span></dd></div>
-      <div class="grade"><dt><small>Dyed</small></dt><dd><b>Dyed diesel</b><span>For farm, construction and off-road equipment only</span></dd></div>
-    </dl>
+    <table class="grades" data-reveal>
+      <caption class="sr">Fuel grades we deliver</caption>
+      <thead><tr><th scope="col">Grade</th><th scope="col">Fuel</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" class="num">87</th><td><b>Regular gasoline</b></td></tr>
+        <tr><th scope="row" class="num">89</th><td><b>Mid-grade gasoline</b></td></tr>
+        <tr><th scope="row" class="num">91</th><td><b>Premium gasoline</b></td></tr>
+        <tr><th scope="row" class="word">Clear</th><td><b>Clear diesel</b>For trucks and on-road vehicles</td></tr>
+        <tr><th scope="row" class="word">Dyed</th><td><b>Dyed diesel</b>For farm, construction and off-road equipment only</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section id="account" aria-labelledby="account-title">
-  <div class="wrap split">
-    <div>
-      <h2 id="account-title">Billing without the paperwork</h2>
-      <p class="lead">Every litre we deliver is accounted for, and the numbers come to you without chasing anyone.</p>
-      <a class="btn btn-primary" href="#quote">Open an account</a>
+<section class="white" id="account" aria-labelledby="account-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="account-title">Billing without the paperwork</h2>
+      <p class="sec-lead">Every litre we deliver is accounted for, and the numbers come to you without chasing anyone.</p>
     </div>
-    <dl class="ledger">
-      <div><dt>An invoice for every load</dt><dd>Litres, grade, site and price on each one.</dd></div>
-      <div><dt>Monthly statements by site</dt><dd>See what every station, yard or job site used.</dd></div>
-      <div><dt>Mobile fueling by unit</dt><dd>Each truck or machine we fill is logged on the ticket.</dd></div>
-      <div><dt>Pre-authorized debit</dt><dd>Paid automatically on the terms in your agreement.</dd></div>
-      <div><dt>One contact</dt><dd>The same person handles your orders, questions and changes.</dd></div>
-    </dl>
+    <ul class="checks" data-reveal>
+      <li><div><b>An invoice for every load</b><span>Litres, grade, site and price on each one.</span></div></li>
+      <li><div><b>Monthly statements by site</b><span>See what every station, yard or job site used.</span></div></li>
+      <li><div><b>Mobile fueling by unit</b><span>Each truck or machine we fill is logged on the ticket.</span></div></li>
+      <li><div><b>Pre-authorized debit</b><span>Paid automatically on the terms in your agreement.</span></div></li>
+      <li><div><b>One contact</b><span>The same person handles your orders, questions and changes.</span></div></li>
+    </ul>
+    <div class="checks-cta"><a class="btn btn-signal" href="#quote">Open an account</a></div>
   </div>
 </section>
 
-<section class="concrete" id="questions" aria-labelledby="questions-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="questions-title">Questions buyers ask us</h2>
+<section id="questions" aria-labelledby="questions-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="questions-title">Questions buyers ask us</h2>
     </div>
-    <dl class="qa">
-      <div><dt>Who delivers?</dt><dd>Dedicated, licensed petroleum fleets coordinated directly through our logistics desk. You have a single point of contact from terminal dispatch to drop.</dd></div>
-      <div><dt>How does billing work?</dt><dd>An invoice per load, paid by pre-authorized debit before dispatch, under the terms in your agreement.</dd></div>
-      <div><dt>How do I know the price is fair?</dt><dd>Rack-plus pricing: the terminal rack price on the day, plus a stated supply margin and freight, shown on every invoice.</dd></div>
-      <div><dt>Is there a minimum?</dt><dd>Supply agreements are tailored to your site’s storage capacity and monthly volume. Share your monthly litre requirements for a custom supply schedule.</dd></div>
-    </dl>
+    <div class="faq" data-reveal>
+      <details open><summary>Who delivers?</summary><p>Dedicated, licensed petroleum fleets coordinated directly through our logistics desk. You have a single point of contact from terminal dispatch to drop.</p></details>
+      <details><summary>How does billing work?</summary><p>An invoice per load, paid by pre-authorized debit before dispatch, under the terms in your agreement.</p></details>
+      <details><summary>How do I know the price is fair?</summary><p>Rack-plus pricing: the terminal rack price on the day, plus a stated supply margin and freight, shown on every invoice.</p></details>
+      <details><summary>Is there a minimum?</summary><p>Supply agreements are tailored to your site’s storage capacity and monthly volume. Share your monthly litre requirements for a custom supply schedule.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="review" aria-labelledby="review-title">
-  <div class="wrap">
+  <div class="inner" data-reveal>
     <div>
       <h2 id="review-title">Station owners: is your supply deal still the right one?</h2>
       <p>Send us a recent terminal or delivery invoice and we’ll prepare a confidential landed-cost comparison.</p>
     </div>
-    <a class="btn" href="#quote">Request a supply review</a>
+    <a class="btn btn-signal" href="#quote">Request a supply review</a>
   </div>
 </section>
 
-<section id="quote" aria-labelledby="quote-title">
-  <div class="wrap split">
-    <div>
-      <h2 id="quote-title">Get pricing</h2>
-      <p class="lead">Tell us what you burn and where. We’ll come back within one business day.</p>
-      <a class="callus num" href="tel:+13652934478">365 293 4478</a>
+<section class="mist" id="quote" aria-labelledby="quote-title">
+  <div class="inner quote-grid">
+    <div class="quote-side" data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="quote-title">Get pricing</h2>
+      <p class="sec-lead">Tell us what you burn and where. We’ll come back within one business day.</p>
+      <a class="big-tel num" href="tel:+13652934478">365 293 4478</a>
       <div class="contact-lines">
         <a class="link" href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a>
-        <span class="muted">Toronto, Ontario</span>
+        <span class="steel">Toronto, Ontario</span>
       </div>
     </div>
-    <form id="form" novalidate>
+    <form id="form" novalidate data-reveal style="--d:.1s">
       <label>Name<input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"></label>
       <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email"></label>
@@ -193,56 +200,48 @@
       <label class="full">Where, and which fuel<textarea id="f-msg" name="details" placeholder="City, number of sites or tanks, grades you need…"></textarea></label>
       <p class="err full" id="e-name" hidden>Enter your name so we know who to reply to.</p>
       <p class="err full" id="e-email" hidden>Enter your email so we can send your pricing.</p>
-      <div class="full send"><button class="btn btn-primary" type="submit">Send pricing request</button><small>Your details are used only to prepare your quote. See our <a class="link" href="#privacy">privacy policy</a>.</small></div>
+      <div class="full send"><button class="btn btn-signal" type="submit">Send pricing request</button><small>Your details are used only to prepare your quote. See our <a class="link" href="#privacy">privacy policy</a>.</small></div>
       <div class="done" id="done" role="status" aria-live="polite"><b>Your email app should open with this message.</b> If it doesn’t, copy it and send it to kingsleyanim115@gmail.com.<pre id="sum"></pre><button class="btn" type="button" id="copy">Copy message</button></div>
     </form>
   </div>
 </section>
 
-<section class="concrete" id="brokers" aria-labelledby="brokers-title">
-  <div class="wrap split">
-    <div>
-      <h2 id="brokers-title">For brokers who already have buyers</h2>
-      <p class="lead">Most fuel brokers get cut out after the first deal. Our agreement is written so that doesn’t happen. Register a customer with us and they stay yours.</p>
-      <p style="margin:-8px 0 28px;max-width:44ch"><b>Have a customer in mind?</b> Reach out and we’ll walk you through everything by phone or email.</p>
-      <a class="btn btn-primary" href="#quote">Talk to us about a partnership</a>
+<section id="brokers" aria-labelledby="brokers-title">
+  <div class="inner">
+    <div data-reveal>
+      <span class="title-bar" aria-hidden="true"></span>
+      <h2 class="sec-title" id="brokers-title">For brokers who already have buyers</h2>
+      <p class="sec-lead">Most fuel brokers get cut out after the first deal. Our agreement is written so that doesn’t happen. Register a customer with us and they stay yours.</p>
     </div>
-    <dl class="ledger">
+    <dl class="terms" data-reveal>
       <div><dt>Registration</dt><dd>Each customer you bring is listed on a signed schedule with their site and start date.</dd></div>
       <div><dt>Protection</dt><dd>We never sell to your registered customers around you, during the agreement or after it ends.</dd></div>
       <div><dt>Your fee</dt><dd>A fixed amount per litre, set in writing, paid monthly on what they lift.</dd></div>
       <div><dt>Statements</dt><dd>Litres by customer every month, and the right to check the records.</dd></div>
     </dl>
+    <p style="margin:0 0 20px;max-width:52ch"><b>Have a customer in mind?</b> Reach out and we’ll walk you through everything by phone or email.</p>
+    <a class="btn btn-signal" href="#quote">Talk to us about a partnership</a>
   </div>
 </section>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a>
-        <p>Diesel and gasoline delivery for stations, fleets, contractors and farms. Toronto, Ontario.</p>
-      </div>
-      <ul>
-        <li><a href="#services">Delivery</a></li>
-        <li><a href="#customers">Who we supply</a></li>
-        <li><a href="#fuel">Fuel</a></li>
-        <li><a href="#brokers">Brokers</a></li>
-        <li><a href="services.html">Services</a></li>
-      </ul>
-      <ul>
-        <li><a href="tel:+13652934478">365 293 4478</a></li>
-        <li><a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a></li>
-        <li><a href="#privacy">Privacy policy</a></li>
-      </ul>
-    </div>
-    <p class="foot-base">&copy; <span id="yr">2026</span> AnimFuels. Toronto, Ontario.</p>
+  <div class="inner">
+    <span class="copy">&copy; <span id="yr">2026</span> AnimFuels. Diesel and gasoline delivery, Toronto, Ontario.</span>
+    <a href="tel:+13652934478">365 293 4478</a>
+    <a href="mailto:kingsleyanim115@gmail.com">kingsleyanim115@gmail.com</a>
+    <a href="services.html">Services</a>
+    <a href="#privacy">Privacy policy</a>
   </div>
 </footer>
 
+<div class="callbar">
+  <a class="btn" href="tel:+13652934478">Call</a>
+  <a class="btn btn-signal" href="#quote">Get pricing</a>
+</div>
+
 <section class="policy" id="privacy" aria-labelledby="pol-title">
-  <div class="pol-bar"><div class="wrap"><a class="brand" href="#top" aria-label="AnimFuels home"><i aria-hidden="true"></i>AnimFuels</a><a class="btn" href="#top">Back to site</a></div></div>
+  <div class="pol-bar"><div class="wrap"><a class="brand" href="#top" aria-label="AnimFuels home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#e2672b"/><path d="M17 7c4 5.2 7 9 7 12.6a7 7 0 0 1-14 0C10 16 13 12.2 17 7z" fill="#12223a"/></svg>AnimFuels</a><a class="btn" href="#top">Back to site</a></div></div>
   <div class="pol-body">
     <h2 id="pol-title">Privacy policy</h2>
     <p class="pol-date">Effective November 29, 2026</p>
@@ -309,15 +308,23 @@
 
 <script>
 {
-  const root=document.documentElement;
-  root.classList.add('js');
+  document.documentElement.classList.add('js');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
   document.getElementById('yr').textContent=new Date().getFullYear();
-
-  const head=document.querySelector('.site-head'),menu=document.querySelector('.menu-btn');
-  menu.addEventListener('click',()=>{const open=head.classList.toggle('nav-open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});
-  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{head.classList.remove('nav-open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'}));
-
+  const rail=document.querySelector('.rail'),menu=document.querySelector('.menu-btn');
+  const close=()=>{rail.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+  menu.addEventListener('click',()=>{const open=rail.classList.toggle('open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',close));
+  const items=document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    items.forEach(el=>io.observe(el));
+    const links=[...document.querySelectorAll('#nav a[href^="#"]')];
+    if(links.length){
+      const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+      links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)spy.observe(s)});
+    }
+  }else items.forEach(el=>el.classList.add('in'));
   const form=document.getElementById('form'),done=document.getElementById('done'),sum=document.getElementById('sum');
   const v=id=>document.getElementById(id).value.trim();
   const need=(id,err)=>{const ok=!!v(id);document.getElementById(err).hidden=ok;document.getElementById(id).setAttribute('aria-invalid',!ok);return ok};
