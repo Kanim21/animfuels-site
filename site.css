@@ -65,7 +65,6 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .rail-nav a:hover,.rail-nav a.on,.rail-nav a[aria-current="page"]{color:var(--ink)}
 .rail-nav a:hover::before,.rail-nav a.on::before,.rail-nav a[aria-current="page"]::before{transform:scaleX(1)}
 .rail-nav a.on::before,.rail-nav a[aria-current="page"]::before{background:var(--red)}
-.rail-nav a:hover::before{background:var(--yellow)}
 .rail-foot{display:flex;align-items:center;gap:20px;flex:none}
 .rail-tel{text-decoration:none;font-weight:800;font-size:18px;color:var(--ink);background:var(--yellow);padding:6px 10px;border-radius:var(--r);white-space:nowrap;transition:background-color .15s}
 .rail-tel small{display:none}
