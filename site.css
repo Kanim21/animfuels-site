@@ -61,13 +61,13 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .brand .word b{color:var(--red)}
 .rail-nav{display:flex;align-items:center;gap:4px;margin:0 auto}
 .rail-nav a{position:relative;display:flex;align-items:center;min-height:76px;padding:0 12px;text-decoration:none;color:var(--steel);font-weight:600;font-size:16px;transition:color .15s}
-.rail-nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.rail-nav a::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .rail-nav a:hover,.rail-nav a.on,.rail-nav a[aria-current="page"]{color:var(--ink)}
 .rail-nav a:hover::before,.rail-nav a.on::before,.rail-nav a[aria-current="page"]::before{transform:scaleX(1)}
 .rail-foot{display:flex;align-items:center;gap:20px;flex:none}
-.rail-tel{text-decoration:none;font-weight:800;font-size:18px;color:var(--ink);white-space:nowrap;transition:color .15s}
+.rail-tel{text-decoration:none;font-weight:800;font-size:18px;color:var(--ink);background:var(--yellow);padding:6px 10px;border-radius:var(--r);white-space:nowrap;transition:background-color .15s}
 .rail-tel small{display:none}
-.rail-tel:hover{color:var(--signal-dark)}
+.rail-tel:hover{background:#ffd34d}
 .rail-foot p{display:none}
 .menu-btn{display:none}
 .callbar{display:none}
@@ -199,8 +199,8 @@ table.grades{width:100%;border-collapse:collapse}
 /* Quote */
 .quote-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:start}
 .quote-side .sec-lead{margin-bottom:28px;font-size:17px}
-.big-tel{display:block;text-decoration:none;font-weight:900;font-size:clamp(36px,3.6vw,52px);letter-spacing:-.02em;line-height:1;margin-bottom:14px;white-space:nowrap;transition:color .15s}
-.big-tel:hover{color:var(--signal-dark)}
+.big-tel{display:block;text-decoration:none;font-weight:900;font-size:clamp(36px,3.6vw,52px);letter-spacing:-.02em;line-height:1;margin-bottom:14px;white-space:nowrap;width:fit-content;color:var(--ink);background:var(--yellow);padding:8px 14px;border-radius:var(--r);transition:background-color .15s}
+.big-tel:hover{background:#ffd34d}
 .contact-lines{display:grid;gap:4px;justify-items:start}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;background:var(--white);border:1px solid var(--line);padding:clamp(20px,3vw,36px);border-radius:var(--r)}
 label{display:grid;gap:6px;font-size:15px;font-weight:600}
@@ -239,7 +239,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .site-foot ul{list-style:none;margin:0;padding:0}
 .site-foot li a,.foot-base a{color:#fff;text-decoration:none;display:inline-block;padding:6px 0;transition:color .15s}
 .site-foot li a:hover,.foot-base a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:4px}
-.foot-tel{font-weight:800;font-size:22px;color:#fff!important}
+.foot-tel{font-weight:800;font-size:22px;color:var(--yellow)!important}
 .foot-base{position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;padding-top:18px;padding-bottom:24px;border-top:1px solid rgba(255,255,255,.22)}
 .foot-base span{color:var(--yellow)}
 @media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:28px}.foot-truck{width:170%;right:-95%;bottom:70px}}
@@ -364,8 +364,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 /* Top strip: phone + country switcher (both sites) */
 .topstrip{background:var(--navy);color:var(--navy-ink);font-size:14px;position:relative;z-index:31}
 .topstrip-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);min-height:44px}
-.strip-tel{display:inline-flex;align-items:center;min-height:44px;color:var(--navy-ink);text-decoration:none;font-weight:600}
-.strip-tel:hover{color:var(--yellow)}
+.strip-tel{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow);text-decoration:none;font-weight:600}
+.strip-tel:hover{color:#fff}
 .country{display:flex;gap:4px;margin-left:auto}
 .country a{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;color:var(--navy-muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;touch-action:manipulation;transition:color .15s,background-color .15s,border-color .15s}
 .country a:hover{color:#fff;background:rgba(255,255,255,.06)}
